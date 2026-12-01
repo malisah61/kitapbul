@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>kitapbul — Açık erişimli kitap ve PDF arama</title>
+  <meta name="description" content="Telifsiz, Creative Commons ve açık erişimli PDF kitapları ara, tarayıcında indirmeden oku, koleksiyonunu oluştur.">
+  <meta name="theme-color" content="#1f6f5c">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kitapbul:theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#view">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#/" aria-label="kitapbul ana sayfa">
+        <img src="assets/icons/icon.svg" alt="" width="30" height="30">
+        <span>kitap<b>bul</b></span>
+      </a>
+      <nav class="topnav" aria-label="Ana menü">
+        <a href="#/" data-nav="ara">Ara</a>
+        <a href="#/topluluk" data-nav="topluluk">Topluluk</a>
+        <a href="#/ekle" data-nav="ekle">Paylaş</a>
+        <a href="#/koleksiyon" data-nav="koleksiyon">Koleksiyonum</a>
+      </nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Temayı değiştir" title="Temayı değiştir">
+        <svg class="i-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="offline-bar" id="offlineBar" hidden>İnternet bağlantısı yok. Kayıtlı koleksiyonun görüntüleniyor; arama bağlantı gelince çalışır.</div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
+
+  <footer class="footer">
+    <p>kitapbul yalnızca kamu malı, Creative Commons lisanslı veya açık erişimli içerikleri listeler. Dosyalar kaynak sitelerde barındırılır.</p>
+    <p><a href="#/hakkinda">Hakkında ve kullanım koşulları</a> · <a href="#/bildir?tur=telif-dmca">Telif / içerik kaldırma bildirimi</a></p>
+  </footer>
+
+  <nav class="bottomnav" aria-label="Alt menü">
+    <a href="#/" data-nav="ara">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Ara</span>
+    </a>
+    <a href="#/topluluk" data-nav="topluluk">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5zM14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span>Topluluk</span>
+    </a>
+    <a href="#/ekle" data-nav="ekle">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Paylaş</span>
+    </a>
+    <a href="#/koleksiyon" data-nav="koleksiyon">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span>Koleksiyon</span>
+    </a>
+  </nav>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">kitapbul'un çalışması için JavaScript'in açık olması gerekir.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
